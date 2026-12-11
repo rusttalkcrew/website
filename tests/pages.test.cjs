@@ -107,7 +107,8 @@ test('each Linux format menu lists every file with its distro and a translated l
       for (const arch of ['x86_64', 'aarch64']) for (const [fmt, label] of Object.entries(formats)) {
         const m = split.match(new RegExp(`<a href="[^"]+" data-fmt="${fmt}" data-arch="${arch}">([\\s\\S]*?)</a>`));
         assert.ok(m, `${name} ${fmt} ${arch}`);
-        if (label) assert.ok(m[1].startsWith(label + ' '), `${name} ${fmt} label`);
+        if (label) assert.ok(m[1].startsWith(label + '<span class="sr">'), `${name} ${fmt} label`);
+        assert.ok(m[1].includes(`<span class="sr"> (${arch === 'x86_64' ? 'x86_64' : 'ARM64'})</span>`), `${name} ${fmt} ${arch} names its architecture`);
       }
     }
   }
