@@ -3,7 +3,7 @@
 <html lang="ja" data-os="other">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AUztV3o960bddpkqRguNqf8qSseMbFfu2VMeRINGO8E=' 'sha256-z20tol2vIbH48MMVfXhHZcXH8EnP1uv+O41QiK7laSI=' 'sha256-rhso3QEOBVxQG+7KZJTnVnO0Werj2KtitDR3R7eXEio='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AUztV3o960bddpkqRguNqf8qSseMbFfu2VMeRINGO8E=' 'sha256-jNQgHG1q1YgAj8NpslKVFYyE1xH9BMIoAgR62dGn/e0=' 'sha256-e42VtyT1+a90L/QwSNkNzDPsyR6o09l+FpSA4CBnEXI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://rusttalk.com/ja/">
 <link rel="alternate" hreflang="en" href="https://rusttalk.com/">
@@ -133,6 +133,32 @@ footer a{color:var(--muted)}
 .dl-win,.dl-linux,.dl-mac,.dl-android,.dl-ios,.dl-other{display:none}
 html[data-os=windows] .dl-win,html[data-os=linux] .dl-linux,html[data-os=mac] .dl-mac,html[data-os=android] .dl-android,html[data-os=ios] .dl-ios,html[data-os=other] .dl-other{display:inline-flex}
 .btn[aria-disabled=true]{opacity:.7;cursor:default;pointer-events:none}
+/* split download button: main link plus a menu with every Linux file */
+.split{position:relative;align-items:stretch;max-width:100%;min-width:0}
+.split.always{display:inline-flex}
+.split>.btn{border-radius:10px 0 0 10px;min-width:0;flex-wrap:wrap;row-gap:4px}
+.split .btn.primary:hover{transform:none}
+.split details{display:flex}
+.split summary{list-style:none;border-radius:0 10px 10px 0;border-left:1px solid rgba(0,0,0,.3);padding:13px 12px;cursor:pointer}
+.split summary::-webkit-details-marker{display:none}
+.split summary svg{transition:transform .15s}
+.split details[open] summary{background:var(--accent2)}
+.split details[open] summary svg{transform:rotate(180deg)}
+.split .fmt{white-space:nowrap;font-size:13px;font-weight:600;padding:1px 7px;border-radius:6px;background:rgba(0,0,0,.22)}
+.split .menu{position:absolute;top:calc(100% + 6px);left:0;z-index:20;width:max-content;max-width:calc(100vw - 88px);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 18px 40px rgba(0,0,0,.5);text-align:left}
+.split details:not([open]) .menu{display:none}
+.hero .cta .split .menu{left:50%;transform:translateX(-50%);max-width:calc(100vw - 32px)}
+.split .menu .mh{margin:8px 10px 4px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.split .menu a{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:9px 10px;border-radius:8px;text-decoration:none;color:var(--text);font-size:15px}
+.split .menu a:hover,.split .menu a:focus-visible{background:var(--bg3)}
+.split .menu .ext{flex:none;font:12.5px ui-monospace,"Cascadia Code",Consolas,monospace;color:var(--dim)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pkgs{list-style:none;margin:0;padding:0;font-size:13.5px;color:var(--dim)}
+.pkgs li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--line)}
+.pkgs b{color:var(--text);font-weight:600}
+.pkgs a{color:var(--muted);white-space:nowrap}
+.howto p{margin:10px 0 4px;font-size:13.5px;color:var(--dim)}
+.howto code{display:block;font-size:12px;overflow-wrap:anywhere}
 .dl .card.wide{grid-column:1/-1}
 .dl .card.wide .row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
 .dl .card.wide .row p{flex:1 1 320px;margin:0}
@@ -254,7 +280,7 @@ html[lang=ja] :is(h1,h2,h3,b,.lead,.sub){word-break:auto-phrase}
     <p class="lead" data-l="ja">RustTalkは、自分で運用する無料の暗号化された音声・ビデオ・テキストチャットです。アカウント登録なし、広告なし、トラッキングなし。メッセージも通話もエンドツーエンドで暗号化され、サーバーでさえ内容を読めません。</p>
     <div class="cta">
       <a class="btn primary dl-win" href="https://github.com/rusttalkcrew/rusttalk-next/releases/latest/download/RustTalk-windows-x86_64.exe"><svg aria-hidden="true"><use href="#i-win"/></svg><span data-l="ja">Windows版をダウンロード</span></a>
-      <a class="btn primary dl-linux" href="https://github.com/rusttalkcrew/rusttalk-next/releases/latest/download/RustTalk-linux-x86_64.AppImage"><svg aria-hidden="true"><use href="#i-linux"/></svg><span data-l="ja">Linux版をダウンロード</span></a>
+      <div class="split dl-linux"><a class="btn primary" href="https://github.com/rusttalkcrew/rusttalk-next/releases/latest/download/RustTalk-linux-x86_64.AppImage"><svg aria-hidden="true"><use href="#i-linux"/></svg><span data-l="ja">Linux版をダウンロード</span><span class="fmt">AppImage</span></a><details><summary class="btn primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="sr" data-l="ja">その他のLinux形式</span></summary><div class="menu"><p class="mh">Intel / AMD (x86_64)</p><a href="https://github.com/rusttalkcrew/rusttalk-next/releases/latest/download/RustTalk-linux-x86_64.deb" data-fmt="deb" data-arch="x86_64">Ubuntu / Debian <span class="ext">.deb</span></a><a href="https://github.com/rusttalkcrew/rusttalk-next/releases/latest/download/RustTalk-linux-x86_64.rpm" data-fmt="rpm" data-arch="x86_64">Fedora / openSUSE <span class="ext">.rpm</span></a><a href="https://github.com/rusttalkcrew/rusttalk-next/releases/latest/download/RustTalk-linux-x86_64.pkg.tar.zst" data-fmt="arch" data-arch="x86_64">Arch <span class="ext">.pkg.tar.zst</span></a><a href="https://github.com/rusttalkcrew/rusttalk-next/releases/latest/download/RustTalk-linux-x86_64.AppImage" data-fmt="appimage" data-arch="x86_64"><span><span data-l="ja">すべてのディストリビューション</span></span> <span class="ext">AppImage</span></a><p class="mh">ARM64 (aarch64)</p><a href="https://github.com/rusttalkcrew/rusttalk-next/releases/latest/download/RustTalk-linux-aarch64.deb" data-fmt="deb" data-arch="aarch64">Ubuntu / Debian <span class="ext">.deb</span></a><a href="https://github.com/rusttalkcrew/rusttalk-next/releases/latest/download/RustTalk-linux-aarch64.rpm" data-fmt="rpm" data-arch="aarch64">Fedora / openSUSE <span class="ext">.rpm</span></a><a href="https://github.com/rusttalkcrew/rusttalk-next/releases/latest/download/RustTalk-linux-aarch64.pkg.tar.zst" data-fmt="arch" data-arch="aarch64">Arch <span class="ext">.pkg.tar.zst</span></a><a href="https://github.com/rusttalkcrew/rusttalk-next/releases/latest/download/RustTalk-linux-aarch64.AppImage" data-fmt="appimage" data-arch="aarch64"><span><span data-l="ja">すべてのディストリビューション</span></span> <span class="ext">AppImage</span></a></div></details></div>
       <a class="btn primary dl-mac" href="https://github.com/rusttalkcrew/rusttalk-next/releases/latest/download/RustTalk-macos-universal.dmg"><svg aria-hidden="true"><use href="#i-apple"/></svg><span data-l="ja">macOS版をダウンロード</span></a>
       <a class="btn primary dl-android" href="https://github.com/rusttalkcrew/rusttalk-next/releases/latest/download/RustTalk-android-arm64.apk"><svg aria-hidden="true"><use href="#i-android"/></svg><span data-l="ja">Android版をダウンロード</span></a>
       <a class="btn primary dl-ios" href="https://github.com/rusttalkcrew/rusttalk-next/releases/latest/download/RustTalk-ios-unsigned.ipa"><svg aria-hidden="true"><use href="#i-apple"/></svg><span data-l="ja">iOS版をダウンロード</span></a>
@@ -409,7 +435,7 @@ html[lang=ja] :is(h1,h2,h3,b,.lead,.sub){word-break:auto-phrase}
     <div class="card screenshot-cta">
       <h3 style="margin:0;font-size:22px" data-l="ja">1分で始められます</h3>
       <p style="margin:0;color:var(--muted)" data-l="ja">アプリをダウンロードして、IDを一度だけ作成します。24単語のリカバリーフレーズが表示されるので、大切に保管してください。あとはサーバーの招待リンクを開けば参加できます。登録もメールアドレスも不要です。</p>
-      <div style="display:flex"><a class="btn primary dl-win" style="align-self:flex-start" href="https://github.com/rusttalkcrew/rusttalk-next/releases/latest/download/RustTalk-windows-x86_64.exe"><svg aria-hidden="true"><use href="#i-win"/></svg><span data-l="ja">Windows版をダウンロード</span></a><a class="btn primary dl-linux" style="align-self:flex-start" href="https://github.com/rusttalkcrew/rusttalk-next/releases/latest/download/RustTalk-linux-x86_64.AppImage"><svg aria-hidden="true"><use href="#i-linux"/></svg><span data-l="ja">Linux版をダウンロード</span></a><a class="btn primary dl-mac" style="align-self:flex-start" href="https://github.com/rusttalkcrew/rusttalk-next/releases/latest/download/RustTalk-macos-universal.dmg"><svg aria-hidden="true"><use href="#i-apple"/></svg><span data-l="ja">macOS版をダウンロード</span></a><a class="btn primary dl-android" href="https://github.com/rusttalkcrew/rusttalk-next/releases/latest/download/RustTalk-android-arm64.apk"><svg aria-hidden="true"><use href="#i-android"/></svg><span data-l="ja">Android版をダウンロード</span></a>
+      <div style="display:flex"><a class="btn primary dl-win" style="align-self:flex-start" href="https://github.com/rusttalkcrew/rusttalk-next/releases/latest/download/RustTalk-windows-x86_64.exe"><svg aria-hidden="true"><use href="#i-win"/></svg><span data-l="ja">Windows版をダウンロード</span></a><div class="split dl-linux" style="align-self:flex-start"><a class="btn primary" href="https://github.com/rusttalkcrew/rusttalk-next/releases/latest/download/RustTalk-linux-x86_64.AppImage"><svg aria-hidden="true"><use href="#i-linux"/></svg><span data-l="ja">Linux版をダウンロード</span><span class="fmt">AppImage</span></a><details><summary class="btn primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="sr" data-l="ja">その他のLinux形式</span></summary><div class="menu"><p class="mh">Intel / AMD (x86_64)</p><a href="https://github.com/rusttalkcrew/rusttalk-next/releases/latest/download/RustTalk-linux-x86_64.deb" data-fmt="deb" data-arch="x86_64">Ubuntu / Debian <span class="ext">.deb</span></a><a href="https://github.com/rusttalkcrew/rusttalk-next/releases/latest/download/RustTalk-linux-x86_64.rpm" data-fmt="rpm" data-arch="x86_64">Fedora / openSUSE <span class="ext">.rpm</span></a><a href="https://github.com/rusttalkcrew/rusttalk-next/releases/latest/download/RustTalk-linux-x86_64.pkg.tar.zst" data-fmt="arch" data-arch="x86_64">Arch <span class="ext">.pkg.tar.zst</span></a><a href="https://github.com/rusttalkcrew/rusttalk-next/releases/latest/download/RustTalk-linux-x86_64.AppImage" data-fmt="appimage" data-arch="x86_64"><span><span data-l="ja">すべてのディストリビューション</span></span> <span class="ext">AppImage</span></a><p class="mh">ARM64 (aarch64)</p><a href="https://github.com/rusttalkcrew/rusttalk-next/releases/latest/download/RustTalk-linux-aarch64.deb" data-fmt="deb" data-arch="aarch64">Ubuntu / Debian <span class="ext">.deb</span></a><a href="https://github.com/rusttalkcrew/rusttalk-next/releases/latest/download/RustTalk-linux-aarch64.rpm" data-fmt="rpm" data-arch="aarch64">Fedora / openSUSE <span class="ext">.rpm</span></a><a href="https://github.com/rusttalkcrew/rusttalk-next/releases/latest/download/RustTalk-linux-aarch64.pkg.tar.zst" data-fmt="arch" data-arch="aarch64">Arch <span class="ext">.pkg.tar.zst</span></a><a href="https://github.com/rusttalkcrew/rusttalk-next/releases/latest/download/RustTalk-linux-aarch64.AppImage" data-fmt="appimage" data-arch="aarch64"><span><span data-l="ja">すべてのディストリビューション</span></span> <span class="ext">AppImage</span></a></div></details></div><a class="btn primary dl-mac" style="align-self:flex-start" href="https://github.com/rusttalkcrew/rusttalk-next/releases/latest/download/RustTalk-macos-universal.dmg"><svg aria-hidden="true"><use href="#i-apple"/></svg><span data-l="ja">macOS版をダウンロード</span></a><a class="btn primary dl-android" href="https://github.com/rusttalkcrew/rusttalk-next/releases/latest/download/RustTalk-android-arm64.apk"><svg aria-hidden="true"><use href="#i-android"/></svg><span data-l="ja">Android版をダウンロード</span></a>
       <a class="btn primary dl-ios" href="https://github.com/rusttalkcrew/rusttalk-next/releases/latest/download/RustTalk-ios-unsigned.ipa"><svg aria-hidden="true"><use href="#i-apple"/></svg><span data-l="ja">iOS版をダウンロード</span></a>
       <a class="btn primary dl-other" style="align-self:flex-start" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg><span data-l="ja">ダウンロードへ</span></a></div>
     </div>
@@ -434,10 +460,25 @@ html[lang=ja] :is(h1,h2,h3,b,.lead,.sub){word-break:auto-phrase}
       </div>
       <div class="card">
         <h3><svg aria-hidden="true"><use href="#i-linux"/></svg> <span data-l="ja">Linux版アプリ</span></h3>
-        <p class="small" data-l="ja">AppImage形式：ダウンロードして実行権限を付け、起動するだけ。アップデートはアプリ内で行えます。</p>
+        <p class="small" data-l="ja">お使いのディストリビューションに合ったファイルを選んでください。パッケージはアプリメニューに追加され、アップデートはアプリ内で行えます。パスワードを入力すると、パッケージマネージャーでアップデートがインストールされます。AppImageはどのディストリビューションでも動作し、アップデートも自動で行えます。</p>
+        <ul class="pkgs">
+          <li><b>Ubuntu / Debian</b> <a href="https://github.com/rusttalkcrew/rusttalk-next/releases/latest/download/RustTalk-linux-x86_64.deb">.deb</a></li>
+          <li><b>Fedora</b> <a href="https://github.com/rusttalkcrew/rusttalk-next/releases/latest/download/RustTalk-linux-x86_64.rpm">.rpm</a></li>
+          <li><b>openSUSE</b> <a href="https://github.com/rusttalkcrew/rusttalk-next/releases/latest/download/RustTalk-linux-x86_64.rpm">.rpm</a></li>
+          <li><b>Arch</b> <a href="https://github.com/rusttalkcrew/rusttalk-next/releases/latest/download/RustTalk-linux-x86_64.pkg.tar.zst">.pkg.tar.zst</a></li>
+          <li><b><span><span data-l="ja">すべてのディストリビューション</span></span></b> <a href="https://github.com/rusttalkcrew/rusttalk-next/releases/latest/download/RustTalk-linux-x86_64.AppImage">AppImage</a></li>
+        </ul>
+        <details class="sideload howto"><summary><span data-l="ja">インストール方法</span></summary>
+          <p>Ubuntu / Debian</p><code>sudo apt install ./RustTalk-linux-x86_64.deb</code>
+          <p>Fedora</p><code>sudo dnf install ./RustTalk-linux-x86_64.rpm</code>
+          <p>openSUSE</p><code>sudo zypper install --allow-unsigned-rpm ./RustTalk-linux-x86_64.rpm</code>
+          <p>Arch</p><code>sudo pacman -U ./RustTalk-linux-x86_64.pkg.tar.zst</code>
+          <p><span><span data-l="ja">すべてのディストリビューション</span></span></p><code>chmod +x RustTalk-linux-x86_64.AppImage</code>
+        </details>
+        <p class="small" data-l="ja">glibc 2.39以降が必要です：Ubuntu 24.04、Debian 13、Fedora 40、openSUSE Leap 16またはTumbleweed、最新のArch。ARMではメニューからARM64（aarch64）版を選んでください。</p>
         <div class="act">
-          <a class="btn primary" href="https://github.com/rusttalkcrew/rusttalk-next/releases/latest/download/RustTalk-linux-x86_64.AppImage"><span data-l="ja">ダウンロード（x86_64）</span></a>
-          <div class="alt"><a class="alt-link" href="https://github.com/rusttalkcrew/rusttalk-next/releases/latest/download/RustTalk-linux-aarch64.AppImage"><span data-l="ja">ARM64版</span></a> <span aria-hidden="true">·</span> <a class="alt-link" href="https://github.com/rusttalkcrew/rusttalk-next" rel="noopener"><span data-l="ja">ソースコード</span></a></div>
+          <div class="split always"><a class="btn primary" href="https://github.com/rusttalkcrew/rusttalk-next/releases/latest/download/RustTalk-linux-x86_64.AppImage"><span data-l="ja">ダウンロード</span><span class="fmt">AppImage</span></a><details><summary class="btn primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="sr" data-l="ja">その他のLinux形式</span></summary><div class="menu"><p class="mh">Intel / AMD (x86_64)</p><a href="https://github.com/rusttalkcrew/rusttalk-next/releases/latest/download/RustTalk-linux-x86_64.deb" data-fmt="deb" data-arch="x86_64">Ubuntu / Debian <span class="ext">.deb</span></a><a href="https://github.com/rusttalkcrew/rusttalk-next/releases/latest/download/RustTalk-linux-x86_64.rpm" data-fmt="rpm" data-arch="x86_64">Fedora / openSUSE <span class="ext">.rpm</span></a><a href="https://github.com/rusttalkcrew/rusttalk-next/releases/latest/download/RustTalk-linux-x86_64.pkg.tar.zst" data-fmt="arch" data-arch="x86_64">Arch <span class="ext">.pkg.tar.zst</span></a><a href="https://github.com/rusttalkcrew/rusttalk-next/releases/latest/download/RustTalk-linux-x86_64.AppImage" data-fmt="appimage" data-arch="x86_64"><span><span data-l="ja">すべてのディストリビューション</span></span> <span class="ext">AppImage</span></a><p class="mh">ARM64 (aarch64)</p><a href="https://github.com/rusttalkcrew/rusttalk-next/releases/latest/download/RustTalk-linux-aarch64.deb" data-fmt="deb" data-arch="aarch64">Ubuntu / Debian <span class="ext">.deb</span></a><a href="https://github.com/rusttalkcrew/rusttalk-next/releases/latest/download/RustTalk-linux-aarch64.rpm" data-fmt="rpm" data-arch="aarch64">Fedora / openSUSE <span class="ext">.rpm</span></a><a href="https://github.com/rusttalkcrew/rusttalk-next/releases/latest/download/RustTalk-linux-aarch64.pkg.tar.zst" data-fmt="arch" data-arch="aarch64">Arch <span class="ext">.pkg.tar.zst</span></a><a href="https://github.com/rusttalkcrew/rusttalk-next/releases/latest/download/RustTalk-linux-aarch64.AppImage" data-fmt="appimage" data-arch="aarch64"><span><span data-l="ja">すべてのディストリビューション</span></span> <span class="ext">AppImage</span></a></div></details></div>
+          <div class="alt"><a class="alt-link" href="https://github.com/rusttalkcrew/rusttalk-next/blob/main/docs/install/linux.md" rel="noopener"><span data-l="ja">インストール手順</span></a> <span aria-hidden="true">·</span> <a class="alt-link" href="https://github.com/rusttalkcrew/rusttalk-next" rel="noopener"><span data-l="ja">ソースコード</span></a></div>
         </div>
         <details class="files" data-kind="linux"><summary><span data-l="ja">すべてのファイルと旧バージョン</span></summary>
         <div class="tools"><label><span data-l="ja">バージョン</span> <select class="ver-sel" aria-label="Version"></select></label></div>
@@ -596,9 +637,19 @@ echo "rusttalk://&lt;domain&gt;/i/$code#$id"    # domain mode</code></pre>
   else if(/mac/i.test(plat)||/macintosh|mac os/i.test(ua))os='mac';
   else if(/linux|x11|cros/i.test(plat+ua))os='linux';
   root.dataset.os=os;
-  if(os==='linux'&&/aarch64|arm/i.test(plat+ua)){
-    document.querySelectorAll('a.dl-linux').forEach(function(a){a.href=a.href.replace('x86_64','aarch64')});
+  // Linux: the main button takes the ARM64 file on ARM, and a package when the browser names
+  // the distro (Firefox on Ubuntu and Fedora does). Otherwise the AppImage, which runs anywhere.
+  if(os==='linux'){
+    var arm=/aarch64|arm/i.test(plat+ua),fmt=/ubuntu|debian/i.test(ua)?'deb':/fedora|suse/i.test(ua)?'rpm':'appimage';
+    document.querySelectorAll('.split').forEach(function(s){
+      var pick=s.querySelector('.menu a[data-fmt='+fmt+'][data-arch='+(arm?'aarch64':'x86_64')+']'),main=s.querySelector('a.btn');
+      main.href=pick.href;main.querySelector('.fmt').textContent=pick.querySelector('.ext').textContent+(arm?' · ARM64':'');
+    });
   }
+  // Format menus close on Escape (focus back on the toggle) and on a click outside.
+  var menus=document.querySelectorAll('.split details');
+  document.addEventListener('click',function(e){menus.forEach(function(d){if(d.open&&!d.contains(e.target))d.open=false})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')menus.forEach(function(d){if(d.open){d.open=false;d.querySelector('summary').focus()}})});
 
 
 })();
@@ -614,7 +665,7 @@ echo "rusttalk://&lt;domain&gt;/i/$code#$id"    # domain mode</code></pre>
   const LIMIT = 2 * 1024 * 1024;
   const MAX_RELEASES = 1000;
   const U64 = 18446744073709551615n;
-  const FILES = { windows: /^-windows-(?:x86_64|aarch64)\.exe$/, linux: /^-linux-(?:x86_64|aarch64)\.AppImage$/, macos: /^-macos-universal\.dmg$/, android: /^-android-arm64\.apk$/, ios: /^-ios-unsigned\.ipa$/ };
+  const FILES = { windows: /^-windows-(?:x86_64|aarch64)\.exe$/, linux: /^-linux-(?:x86_64|aarch64)\.(?:AppImage|deb|rpm|pkg\.tar\.zst)$/, macos: /^-macos-universal\.dmg$/, android: /^-android-arm64\.apk$/, ios: /^-ios-unsigned\.ipa$/ };
   function tag(value) {
     if (typeof value !== 'string') return null;
     const m = /^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$/.exec(value);
