@@ -16,7 +16,10 @@ Static project website (English, German, Dutch and Japanese; no cookies, no trac
 | `Dockerfile`, `Caddyfile` | Container image (Caddy serving the site on plain HTTP, port 8080, security headers). Each generated page carries a CSP with the hashes of its inline scripts |
 
 Download buttons are static `releases/latest/download/RustTalk-<platform>` links to
-`rusttalkcrew/rusttalk-next`, so they work without JavaScript. The inline release loader
+`rusttalkcrew/rusttalk-next`, so they work without JavaScript. The Linux button is a split button: a
+`<details>` menu lists the .deb, .rpm, Arch and AppImage files for x86_64 and aarch64. The default is
+the AppImage; the page script picks the ARM64 file on ARM and a package when the browser names the
+distro (Firefox on Ubuntu or Fedora). The inline release loader
 only fills the version label and the "All files & older versions" pickers: stable `vX.Y.Z`
 releases ordered by numeric version, listing the versioned installers
 (`rusttalk-<version>-<os>-<arch>.<ext>`) with the SHA-256 from the API's `digest` field.
