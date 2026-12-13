@@ -82,3 +82,44 @@ test('screenshots offer WebP with the PNG as fallback, also under language folde
     assert.equal((html.match(/fetchpriority="high"/g) || []).length, 1, name + ' hero first');
   }
 });
+
+test('every download link points at a known release asset', () => {
+  const known = new Set(['RustTalk-windows-x86_64.exe', 'RustTalk-windows-aarch64.exe', 'RustTalk-macos-universal.dmg',
+    'RustTalk-android-arm64.apk', 'RustTalk-ios-unsigned.ipa',
+    ...['x86_64', 'aarch64'].flatMap(a => ['AppImage', 'deb', 'rpm', 'pkg.tar.zst'].map(e => `RustTalk-linux-${a}.${e}`))]);
+  const prefix = 'https://github.com/rusttalkcrew/rusttalk-next/releases/latest/download/';
+  for (const { name } of pages.filter(p => p.page === 'index.html')) {
+    const links = [...files[name].matchAll(/href="([^"]*\/releases\/latest\/download\/[^"]*)"/g)].map(m => m[1]);
+    assert.ok(links.length > 20, name);
+    for (const link of links) assert.ok(link.startsWith(prefix) && known.has(link.slice(prefix.length)), `${name} ${link}`);
+    for (const file of known) assert.ok(links.includes(prefix + file), `${name} offers ${file}`);
+  }
+});
+
+test('each Linux format menu lists every file with its distro and a translated label', () => {
+  const formats = { deb: 'Ubuntu / Debian', rpm: 'Fedora / openSUSE', arch: 'Arch', appimage: '' };
+  for (const { name } of pages.filter(p => p.page === 'index.html')) {
+    const html = files[name];
+    const splits = [...html.matchAll(/<div class="split [^"]+"[^>]*>([\s\S]*?)<\/details><\/div>/g)].map(m => m[1]);
+    assert.equal(splits.length, 3, name + ' hero, get started and download card');
+    for (const split of splits) {
+      assert.match(split, /<summary class="btn primary">[\s\S]*<span class="sr" data-l="\w\w">[^<]+<\/span><\/summary>/, name);
+      for (const arch of ['x86_64', 'aarch64']) for (const [fmt, label] of Object.entries(formats)) {
+        const m = split.match(new RegExp(`<a href="[^"]+" data-fmt="${fmt}" data-arch="${arch}">([\\s\\S]*?)</a>`));
+        assert.ok(m, `${name} ${fmt} ${arch}`);
+        if (label) assert.ok(m[1].startsWith(label + '<span class="sr">'), `${name} ${fmt} label`);
+        assert.ok(m[1].includes(`<span class="sr"> (${arch === 'x86_64' ? 'x86_64' : 'ARM64'})</span>`), `${name} ${fmt} ${arch} names its architecture`);
+      }
+    }
+  }
+});
+
+test('the Linux card gives an install command and the minimum versions', () => {
+  for (const { name } of pages.filter(p => p.page === 'index.html')) {
+    const html = files[name];
+    for (const cmd of ['sudo apt install ./RustTalk-linux-x86_64.deb', 'sudo dnf install ./RustTalk-linux-x86_64.rpm',
+      'sudo zypper install --allow-unsigned-rpm ./RustTalk-linux-x86_64.rpm', 'sudo pacman -U ./RustTalk-linux-x86_64.pkg.tar.zst',
+      'chmod +x RustTalk-linux-x86_64.AppImage']) assert.ok(html.includes(`<code>${cmd}</code>`), `${name} ${cmd}`);
+    for (const v of ['glibc 2.39', 'Ubuntu 24.04', 'Debian 13', 'Fedora 40', 'Leap 16', 'Tumbleweed']) assert.ok(html.includes(v), `${name} ${v}`);
+  }
+});

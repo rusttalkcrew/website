@@ -42,6 +42,10 @@ test('platform files must carry the release version; other assets never qualify'
     api.apply(doc, [r]);
     assert.deepEqual(doc.det.parts['.list'].children[0].children.map(li => li.children[0].children[0].textContent), expected);
   }
+  const pkgs = ['rusttalk-1.0.0-linux-x86_64.deb', 'rusttalk-1.0.0-linux-aarch64.rpm', 'rusttalk-1.0.0-linux-x86_64.pkg.tar.zst'];
+  const doc = documentFixture('linux');
+  api.apply(doc, [release('v1.0.0', [...pkgs, 'rusttalk-1.0.0-linux-x86_64.tar.zst', 'rusttalk-1.0.0-linux-x86_64.deb.sig'])]);
+  assert.deepEqual(doc.det.parts['.list'].children[0].children.map(li => li.children[0].children[0].textContent), pkgs);
   assert.deepEqual(tags(api.history([release('v2.0.0', ['rusttalk-2.0.0-linux-x86_64.AppImage'])], 'windows')), []);
   assert.deepEqual(tags(api.history([release('v2.0.0', ['rusttalk-1.0.0-windows-x86_64.exe'])], 'windows')), []);
   assert.deepEqual(tags(api.history([release('v2.0.0', ['RustTalk-windows-x86_64.exe'])], 'windows')), []);
